@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Powered by IBM Granite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+
+  <div class="app">
+    <!-- Header with IBM branding -->
+    <header class="header">
+      <div class="header-top">
+        <div class="ibm-badge">
+          <span class="ibm-logo-text">IBM</span>
+          <span class="badge-divider"></span>
+          <span class="badge-text">Granite</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+          </svg>
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-content">
+        <h1 class="title">
+          <span class="title-main">Feedback</span>
+          <span class="title-badge">AI-Powered</span>
+        </h1>
+        <p class="tagline">Generate professional, legally-conscious candidate feedback at any stage of recruiting</p>
+      </div>
+      <div class="header-decoration">
+        <div class="decoration-line"></div>
+        <div class="decoration-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="decoration-line"></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Context Section -->
+      <section class="section context-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2 class="section-title">Context</h2>
+        </div>
+        <div class="context-grid">
+          <div class="field-group">
+            <label for="team" class="field-label">Team</label>
+            <div class="select-wrapper">
+              <select id="team">
+                <option value="software-engineering">Software Engineering</option>
+                <option value="ai-watsonx">AI & watsonx</option>
+                <option value="cloud">Cloud</option>
+                <option value="consulting">Consulting</option>
+                <option value="data-analytics">Data & Analytics</option>
+                <option value="design-ux">Design & UX</option>
+                <option value="enterprise-ops">Enterprise Operations</option>
+                <option value="infrastructure">Infrastructure & Technology</option>
+                <option value="product-management">Product Management</option>
+                <option value="project-management">Project Management</option>
+                <option value="research">Research</option>
+                <option value="sales">Sales</option>
+                <option value="security">Security</option>
+              </select>
+              <svg class="select-icon" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 11L3 6h10z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="experienceLevel" class="field-label">Experience Level</label>
+            <div class="select-wrapper">
+              <select id="experienceLevel">
+                <option value="professional">Professional</option>
+                <option value="entry-level">Entry Level</option>
+                <option value="intern">Intern</option>
+              </select>
+              <svg class="select-icon" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 11L3 6h10z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="stage" class="field-label">Interview Stage</label>
+            <div class="select-wrapper">
+              <select id="stage"></select>
+              <svg class="select-icon" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 11L3 6h10z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="candidateName" class="field-label">Candidate Name</label>
+            <input type="text" id="candidateName" placeholder="Enter name" class="text-input">
+          </div>
+          <div class="field-group">
+            <label for="candidateEmail" class="field-label">Candidate Email</label>
+            <input type="email" id="candidateEmail" placeholder="Enter email" class="text-input">
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Tags Section -->
+      <section class="section tags-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2 class="section-title">Feedback Signals</h2>
+          <p class="section-desc">Select relevant feedback points. AI will transform these into professional language.</p>
+        </div>
+        <div id="tagsContainer" class="tags-container"></div>
+      </section>
+
+      <!-- Notes Section -->
+      <section class="section notes-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2 class="section-title">Additional Notes</h2>
+          <span class="optional-badge">Optional</span>
+        </div>
+        <div class="notes-wrapper">
+          <textarea id="rawNotes" class="notes-input" placeholder="Add context or specific observations. Be candid — Granite will transform this into professional, constructive feedback."></textarea>
+          <div class="notes-footer">
+            <span class="char-hint">Speak freely. AI handles the diplomacy.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Generate Section -->
+      <section class="section generate-section">
+        <button id="generateBtn" class="generate-btn">
+          <span class="btn-content">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <span class="btn-text">Generate with Granite</span>
+          </span>
+          <span class="btn-loading">
+            <span class="loading-spinner"></span>
+            <span>Processing...</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Preview Section -->
+      <section id="previewSection" class="section preview-section" style="display: none;">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2 class="section-title">Generated Feedback</h2>
+          <span class="preview-badge">Ready to send</span>
+        </div>
+        <div class="preview-wrapper">
+          <textarea id="feedbackPreview" class="preview-textarea"></textarea>
+        </div>
+        <div class="action-bar">
+          <button id="copyBtn" class="action-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+          <button id="emailBtn" class="action-btn action-btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span>Compose Email</span>
+          </button>
+        </div>
+        <div id="copySuccess" class="copy-toast">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>Copied to clipboard</span>
+        </div>
+      </section>
+
+      <!-- Error Message -->
+      <div id="errorMessage" class="error-banner"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="powered-by">Powered by</span>
+          <a href="https://www.ibm.com/granite" target="_blank" class="footer-link">IBM Granite</a>
+          <span class="footer-divider">|</span>
+          <a href="https://build.nvidia.com" target="_blank" class="footer-link">NVIDIA NIM</a>
+        </div>
+        <button id="clearApiKey" class="clear-key-btn">Clear API Key</button>
+      </div>
+    </footer>
+
+    <!-- API Key Modal -->
+    <div id="apiModal" class="modal" style="display: none;">
+      <div class="modal-backdrop"></div>
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <h2 class="modal-title">API Key Required</h2>
+          <p class="modal-desc">Enter your NVIDIA API key to use IBM Granite. Free credits are provided on signup.</p>
+        </div>
+        <div class="modal-body">
+          <div class="modal-input-group">
+            <label for="apiKeyInput" class="modal-label">NVIDIA API Key</label>
+            <input type="password" id="apiKeyInput" class="modal-input" placeholder="nvapi-...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelApiKey" class="modal-btn modal-btn-secondary">Cancel</button>
+          <button id="saveApiKey" class="modal-btn modal-btn-primary">Connect</button>
+        </div>
+        <a href="https://build.nvidia.com" target="_blank" class="modal-help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Get a free API key from NVIDIA
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
